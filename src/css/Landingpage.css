@@ -108,7 +108,7 @@ a {
 }
 
 .brand-tagline {
-  font-size: 12px;
+  font-size: 0.9375rem;
   color: #a8b4cc;
 }
 
@@ -121,7 +121,7 @@ a {
 
 .navbar nav a {
   position: relative;
-  font-size: 12px;
+  font-size: 0.9375rem;
   color: #b6c1d7;
   transition: 0.3s;
 }
@@ -170,7 +170,7 @@ a {
 
   border: 1px solid #5d7193;
 
-  font-size: 11px;
+  font-size: 0.9375rem;
 }
 
 .login-btn:hover {
@@ -203,7 +203,7 @@ a {
 .gradient-btn.small {
   height: 32px;
   padding: 0 20px;
-  font-size: 10px;
+  font-size: 0.9375rem;
 }
 
 
@@ -246,7 +246,7 @@ a {
 
   padding: 7px 14px;
 
-  font-size: 10px;
+  font-size: 0.9375rem;
   color: #3baaff;
 
   border: 1px solid rgba(0, 153, 255, 0.3);
@@ -297,7 +297,7 @@ a {
 
   color: #a9b6ce;
 
-  font-size: 12px;
+  font-size: 0.9375rem;
   line-height: 1.7;
 }
 
@@ -310,7 +310,7 @@ a {
 .hero-buttons .gradient-btn {
   height: 40px;
   padding: 0 20px;
-  font-size: 12px;
+  font-size: 0.9375rem;
 }
 
 .hero-buttons .gradient-btn span {
@@ -326,7 +326,7 @@ a {
 
   border: 1px solid #536783;
 
-  font-size: 11px;
+  font-size: 0.9375rem;
 }
 
 .demo-btn:hover {
@@ -378,7 +378,7 @@ a {
 
 .benefit strong {
   display: block;
-  font-size: 11px;
+  font-size: 0.9375rem;
 }
 
 .benefit span {
@@ -386,7 +386,7 @@ a {
   margin-top: 2px;
 
   color: #7f90ae;
-  font-size: 9px;
+  font-size: 0.9375rem;
 }
 
 
@@ -446,7 +446,7 @@ a {
 
   color: #8d9eb8;
 
-  font-size: 11px;
+  font-size: 0.9375rem;
 }
 
 .feature-grid {
@@ -543,7 +543,7 @@ a {
 }
 
 .feature-card h3 {
-  font-size: 13px;
+  font-size: 0.9375rem;
   margin-bottom: 7px;
 }
 
@@ -552,7 +552,7 @@ a {
 
   color: #8192ad;
 
-  font-size: 9px;
+  font-size: 0.9375rem;
   line-height: 1.5;
 }
 
@@ -563,7 +563,7 @@ a {
 
   color: #009fff;
 
-  font-size: 9px;
+  font-size: 0.9375rem;
 
   transition: 0.2s;
 }
@@ -640,7 +640,7 @@ a {
 
 .cta-text small {
   color: #7189a8;
-  font-size: 8px;
+  font-size: 0.9375rem;
 }
 
 .cta-text h3 {
@@ -654,7 +654,7 @@ a {
 
   color: #7d91ad;
 
-  font-size: 9px;
+  font-size: 0.9375rem;
 }
 
 .cta-buttons {
@@ -667,7 +667,7 @@ a {
 
   padding: 0 18px;
 
-  font-size: 10px;
+  font-size: 0.9375rem;
 }
 
 .cta-buttons .demo-btn {
@@ -675,7 +675,7 @@ a {
 
   padding: 0 18px;
 
-  font-size: 9px;
+  font-size: 0.9375rem;
 }
 
 .contact{
@@ -866,7 +866,7 @@ padding: 2%;
   }
 
   .hero-description {
-    font-size: 11px;
+    font-size: 0.9375rem;
   }
 
   .benefits {
@@ -891,7 +891,7 @@ padding: 2%;
   }
 
   .side-item {
-    font-size: 5px;
+    font-size: 0.9375rem;
   }
 
   .feature-grid {

@@ -1,10 +1,13 @@
 
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import "../css/dashboard.css";
 import Sidebar from "./sidebar";
+import PageHeader from "./PageHeader";
 import { apiRequest } from "../api";
 
 function Deshboard() {
+    const navigate = useNavigate();
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -64,7 +67,7 @@ useEffect(() => {
     apiRequest('/stock-movements')
         .then(data => {
             if (data.success) {
-                setRecentTransactions(data.movements.slice(0, 3));
+                setRecentTransactions(data.movements);
             }
         })
         .catch(error => console.error(error));
@@ -75,22 +78,17 @@ useEffect(() => {
             <Sidebar />
 
             <main className="main-content">
-                <header className="top-header">
-                    <div>
-                        <h1>Good Morning, Admin 👋</h1>
-                        <p>
-                            Here's what's happening with your inventory today.
-                        </p>
-                    </div>
-
-                    <div className="date" id="currentDate">
+                <PageHeader
+                    title="Good Morning, Admin 👋"
+                    subtitle="Here's what's happening with your inventory today."
+                    action={<div className="date" id="currentDate">
                         {new Date().toLocaleDateString("en-GB", {
                             day: "2-digit",
                             month: "short",
                             year: "numeric"
                         })}
-                    </div>
-                </header>
+                    </div>}
+                />
 
                 {/* Dashboard statistics */}
                 <section className="stats">
@@ -158,7 +156,7 @@ useEffect(() => {
                                 ) : products.length === 0 ? (
                                     <p>No products found.</p>
                                 ) : (
-                                    products.map((product) => {
+                                    products.slice(0, 10).map((product) => {
                                         const quantity = Number(product.quantity);
                                         const minimumStock = Number(
                                             product.minimum_stock
@@ -207,6 +205,15 @@ useEffect(() => {
                                 )}
                             </div>
                         </div>
+                        {!loading && !error && products.length > 10 && (
+                            <button
+                                type="button"
+                                className="dashboard-see-more"
+                                onClick={() => navigate("/products")}
+                            >
+                                Show more
+                            </button>
+                        )}
                     </div>
 
                     <div className="right-panels">
@@ -222,7 +229,7 @@ useEffect(() => {
                                 ) : lowStockProducts.length === 0 ? (
                                     <p>No low stock products.</p>
                                 ) : (
-                                    lowStockProducts.map((product) => (
+                                    lowStockProducts.slice(0, 5).map((product) => (
                                         <div
                                             className="low-stock-item"
                                             key={product.id}
@@ -235,6 +242,15 @@ useEffect(() => {
                                     ))
                                 )}
                             </div>
+                            {!loading && !error && lowStockProducts.length > 5 && (
+                                <button
+                                    type="button"
+                                    className="dashboard-see-more"
+                                    onClick={() => navigate("/low-stock")}
+                                >
+                                    See more
+                                </button>
+                            )}
                         </div>
 
                        
@@ -247,7 +263,7 @@ useEffect(() => {
     {recentTransactions.length === 0 ? (
         <p>No recent transactions.</p>
     ) : (
-        recentTransactions.map(item => {
+        recentTransactions.slice(0, 4).map(item => {
             const isStockIn =
                 String(item.movement_type).toLowerCase() === 'in';
 
@@ -270,6 +286,15 @@ useEffect(() => {
                 </div>
             );
         })
+    )}
+    {recentTransactions.length > 4 && (
+        <button
+            type="button"
+            className="dashboard-see-more"
+            onClick={() => navigate("/history")}
+        >
+            Show more
+        </button>
     )}
 </div>
 

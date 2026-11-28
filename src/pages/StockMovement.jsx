@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Sidebar from './sidebar';
+import PageHeader from "./PageHeader";
 import "../css/stockmovement.css";
 import { apiRequest } from '../api';
 
@@ -99,7 +100,7 @@ const StockMovement = () => {
             <Sidebar />
 
             <main className="main-content">
-                <h1 className="page-title">Stock Movement</h1>
+                <PageHeader title="Stock Movement" />
 
                 <div className="movement-layout">
                     <section className="movement-section">

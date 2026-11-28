@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Sidebar from "./sidebar";
+import PageHeader from "./PageHeader";
 import '../css/report.css';
 import { apiRequest } from '../api';
 
@@ -96,7 +97,7 @@ function Reports() {
             <Sidebar />
 
             <main className="main-content">
-                <h1>Reports Page</h1>
+                <PageHeader title="Reports Page" />
 
                 <div className="report-card">
                     <div className="top-report-type">

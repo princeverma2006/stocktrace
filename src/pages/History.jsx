@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import Sidebar from "./sidebar";
+import PageHeader from "./PageHeader";
 import '../css/history.css';
 import { apiRequest } from '../api';
 
@@ -71,7 +72,7 @@ const History = () => {
             <Sidebar />
 
             <main className="main-content">
-                <h1>Activity History</h1>
+                <PageHeader title="Activity History" />
 
                 <div className="history-card">
 

@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Sidebar from "./sidebar";
+import PageHeader from "./PageHeader";
 import "../css/product.css";
 import { apiRequest } from "../api";
 
@@ -164,17 +165,16 @@ const handleSave = async () => {
 
             <main className="main-content">
                 {/* Header */}
-                <div className="page-header">
-                    <h1>Product</h1>
-
-                    <button
+                <PageHeader
+                    title="Product"
+                    action={<button
                         className="add-product-btn"
                         onClick={() => navigate("/addproduct")}
                     >
                         <span>+</span>
                         Add product
-                    </button>
-                </div>
+                    </button>}
+                />
 
                 {/* Product panel */}
                 <div className="product-panel">

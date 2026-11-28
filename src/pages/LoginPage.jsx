@@ -105,7 +105,7 @@ const handleLogin = async (e) => {
 
             {/* Password Input Field */}
             <div
-              className={`input-group${passwordHasInvalidLength ? " has-error" : ""}`}
+              className={`input-group password-group${passwordHasInvalidLength ? " has-error" : ""}`}
             >
               <span className="input-icon">
                 <svg
@@ -174,7 +174,7 @@ const handleLogin = async (e) => {
 
           {/* Footer */}
           <div className="footer">
-            © 2025 StockTrace. All rights reserved.
+            © 2026 StockTrace. All rights reserved.
           </div>
         </div>
       </div>

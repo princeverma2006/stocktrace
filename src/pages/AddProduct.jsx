@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Sidebar from './sidebar';
+import PageHeader from './PageHeader';
 import '../css/addproduct.css';
 import { apiRequest } from '../api';
 
@@ -55,17 +56,16 @@ const AddProduct = () => {
             <Sidebar />
 
             <main className="main-content">
-                <div className="page-title">
-                    <button
+                <PageHeader
+                    title="Add new product"
+                    prefix={<button
                         type="button"
                         className="back-btn"
                         onClick={() => navigate("/products")}
                     >
                         ←
-                    </button>
-
-                    <h1>Add new product</h1>
-                </div>
+                    </button>}
+                />
 
                 <div className="form-container">
                     <form id="productForm" onSubmit={handleSubmit}>
