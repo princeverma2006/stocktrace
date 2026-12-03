@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Sidebar from './sidebar';
 import PageHeader from "./PageHeader";
 import "../css/stockmovement.css";
@@ -16,6 +16,9 @@ const StockMovement = () => {
     const [remarks, setRemarks] = useState('');
     const [message, setMessage] = useState('');
     const [loading, setLoading] = useState(false);
+    const [productPickerOpen, setProductPickerOpen] = useState(false);
+    const [productSearch, setProductSearch] = useState('');
+    const productPickerRef = useRef(null);
 
     const loadData = async () => {
         const [productData, movementData] = await Promise.all([
@@ -34,8 +37,27 @@ const StockMovement = () => {
         });
     }, []);
 
+    useEffect(() => {
+        const handleOutsideClick = (event) => {
+            if (
+                productPickerRef.current &&
+                !productPickerRef.current.contains(event.target)
+            ) {
+                setProductPickerOpen(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleOutsideClick);
+        return () => document.removeEventListener('mousedown', handleOutsideClick);
+    }, []);
+
     const selectedProduct = products.find(
         product => String(product.id) === productId
+    );
+    const filteredProducts = products.filter(product =>
+        `${product.product_name} ${product.sku}`
+            .toLowerCase()
+            .includes(productSearch.trim().toLowerCase())
     );
     const totalWarehouseStock = products.reduce(
         (total, product) => total + Number(product.quantity || 0),
@@ -59,6 +81,10 @@ const StockMovement = () => {
         e.preventDefault();
 
         if (loading || stockInOverflow || stockOutUnavailable) return;
+        if (!productId) {
+            setMessage('Please select a product.');
+            return;
+        }
 
         setLoading(true);
         setMessage('');
@@ -133,22 +159,72 @@ const StockMovement = () => {
                         <div className="form-card">
                             <form onSubmit={handleSubmit}>
                                 <div className="form-group">
-                                    <label>Product</label>
-                                    <select
-                                        value={productId}
-                                        onChange={e => setProductId(e.target.value)}
-                                        required
-                                    >
-                                        <option value="">Select Product</option>
-                                        {products.map(product => (
-                                            <option
-                                                key={product.id}
-                                                value={product.id}
-                                            >
-                                                {product.product_name} ({product.sku})
-                                            </option>
-                                        ))}
-                                    </select>
+                                    <label id="product-label">Product</label>
+                                    <div className="product-picker" ref={productPickerRef}>
+                                        <button
+                                            type="button"
+                                            className="product-picker-trigger"
+                                            aria-labelledby="product-label"
+                                            aria-haspopup="listbox"
+                                            aria-expanded={productPickerOpen}
+                                            onClick={() => {
+                                                setProductPickerOpen(open => !open);
+                                                setProductSearch('');
+                                            }}
+                                        >
+                                            {selectedProduct
+                                                ? `${selectedProduct.product_name} (${selectedProduct.sku})`
+                                                : 'Select Product'}
+                                        </button>
+
+                                        {productPickerOpen && (
+                                            <div className="product-picker-menu">
+                                                <input
+                                                    type="search"
+                                                    className="product-picker-search"
+                                                    placeholder="Search products..."
+                                                    aria-label="Search products"
+                                                    value={productSearch}
+                                                    onChange={e => setProductSearch(e.target.value)}
+                                                    onKeyDown={e => {
+                                                        if (e.key === 'Escape') {
+                                                            setProductPickerOpen(false);
+                                                        }
+                                                    }}
+                                                    autoFocus
+                                                />
+                                                <div
+                                                    className="product-picker-options"
+                                                    role="listbox"
+                                                    aria-labelledby="product-label"
+                                                >
+                                                    {filteredProducts.length > 0 ? (
+                                                        filteredProducts.map(product => (
+                                                            <button
+                                                                type="button"
+                                                                className="product-picker-option"
+                                                                role="option"
+                                                                aria-selected={String(product.id) === productId}
+                                                                key={product.id}
+                                                                onClick={() => {
+                                                                    setProductId(String(product.id));
+                                                                    setProductPickerOpen(false);
+                                                                    setProductSearch('');
+                                                                    setMessage('');
+                                                                }}
+                                                            >
+                                                                {product.product_name} ({product.sku})
+                                                            </button>
+                                                        ))
+                                                    ) : (
+                                                        <p className="product-picker-empty">
+                                                            No products found.
+                                                        </p>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        )}
+                                    </div>
 
                                     {selectedProduct && (
                                         <small>

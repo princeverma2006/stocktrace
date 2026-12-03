@@ -92,6 +92,50 @@ function Reports() {
         setAppliedDates({ fromDate: '', toDate: '' });
     };
 
+    const exportReportCsv = () => {
+        const headers = [
+            'Product',
+            'Opening Stock',
+            'Stock In',
+            'Stock Out',
+            'Closing Stock',
+            'Value (INR)'
+        ];
+        const escapeCsvValue = value =>
+            `"${String(value ?? '').replace(/"/g, '""')}"`;
+        const rows = visibleReport.map(item => [
+            item.product,
+            item.opening_stock,
+            item.stock_in,
+            item.stock_out,
+            item.closing_stock,
+            item.value
+        ]);
+        const csv = [headers, ...rows]
+            .map(row => row.map(escapeCsvValue).join(','))
+            .join('\r\n');
+        const reportNames = {
+            summary: 'stock-summary',
+            movement: 'stock-movement',
+            lowstock: 'low-stock-report'
+        };
+        const dateSuffix = appliedDates.fromDate || appliedDates.toDate
+            ? `_${appliedDates.fromDate || 'start'}_to_${appliedDates.toDate || 'present'}`
+            : '';
+        const blob = new Blob([`\uFEFF${csv}`], {
+            type: 'text/csv;charset=utf-8;'
+        });
+        const downloadUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+
+        link.href = downloadUrl;
+        link.download = `${reportNames[reportType]}${dateSuffix}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 0);
+    };
+
     return (
         <div className="deshboard">
             <Sidebar />
@@ -162,15 +206,25 @@ function Reports() {
                         </div>
                     </form>
 
-                    <div className="report-search">
-                        <label htmlFor="productSearch">Search Products</label>
-                        <input
-                            type="search"
-                            id="productSearch"
-                            placeholder="Name or SKU"
-                            value={productSearch}
-                            onChange={e => setProductSearch(e.target.value)}
-                        />
+                    <div className="report-tools">
+                        <div className="report-search">
+                            <label htmlFor="productSearch">Search Products</label>
+                            <input
+                                type="search"
+                                id="productSearch"
+                                placeholder="Name or SKU"
+                                value={productSearch}
+                                onChange={e => setProductSearch(e.target.value)}
+                            />
+                        </div>
+                        <button
+                            type="button"
+                            className="export-csv-button"
+                            onClick={exportReportCsv}
+                            disabled={loading || invalidDateRange || visibleReport.length === 0}
+                        >
+                            Export CSV
+                        </button>
                     </div>
 
                     <div className="table-container">
